@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pedidos | Tortillería</title>
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<header class="barra">
+  <a class="logo" href="index.html">Tortillería</a>
+  <span class="chip">Pedidos</span>
+</header>
+<main>
+  <h1>Pedidos registrados</h1>
+  <p>Consulta, modifica o elimina pedidos guardados en la base de datos.</p>
+
+  <div id="aviso-pedidos" class="aviso"></div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Folio</th>
+        <th>Cliente</th>
+        <th>Horario</th>
+        <th>Subtotal</th>
+        <th>Descuento</th>
+        <th>Total</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody id="cuerpo-pedidos"></tbody>
+  </table>
+
+  <div class="acciones">
+    <a class="btn" href="index.html">Hacer nuevo pedido</a>
+    <a class="btn" href="resumen.html">Ir a resumen</a>
+  </div>
+</main>
+
+<script>
+const avisoPedidos = document.getElementById("aviso-pedidos");
+const cuerpoPedidos = document.getElementById("cuerpo-pedidos");
+
+function mostrarAviso(texto) {
+  avisoPedidos.textContent = texto;
+}
+
+async function cargarPedidos() {
+  mostrarAviso("");
+  cuerpoPedidos.innerHTML = "";
+
+  try {
+    const resp = await fetch("listar_pedidos.php");
+    const datos = await resp.json();
+
+    if (!Array.isArray(datos) || datos.length === 0) {
+      cuerpoPedidos.innerHTML = '<tr><td colspan="7">No hay pedidos registrados.</td></tr>';
+      return;
+    }
+
+    for (const p of datos) {
+      const fila = document.createElement("tr");
+      fila.innerHTML =
+        "<td>#" + p.id + "</td>" +
+        '<td><input type="text" value="' + escaparHtml(p.cliente) + '" data-campo="cliente" maxlength="60"></td>' +
+        '<td><input type="text" value="' + escaparHtml(p.horario) + '" data-campo="horario" maxlength="60"></td>' +
+        "<td>$" + Number(p.subtotal).toFixed(2) + "</td>" +
+        "<td>$" + Number(p.descuento).toFixed(2) + "</td>" +
+        "<td>$" + Number(p.total).toFixed(2) + "</td>" +
+        "<td>" +
+          '<button type="button" class="btn" onclick="guardarCambios(' + p.id + ', this)">Guardar</button> ' +
+          '<button type="button" class="btn" onclick="borrarPedido(' + p.id + ')">Eliminar</button>' +
+        "</td>";
+      cuerpoPedidos.appendChild(fila);
+    }
+  } catch (e) {
+    mostrarAviso("No se pudieron cargar los pedidos.");
+  }
+}
+
+function escaparHtml(texto) {
+  return String(texto)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+}
+
+async function guardarCambios(id, boton) {
+  const fila = boton.closest("tr");
+  const cliente = fila.querySelector('input[data-campo="cliente"]').value.trim();
+  const horario = fila.querySelector('input[data-campo="horario"]').value.trim();
+
+  if (!cliente) {
+    mostrarAviso("El nombre del cliente no puede ir vacío.");
+    return;
+  }
+
+  const cuerpo = new URLSearchParams();
+  cuerpo.append("id", id);
+  cuerpo.append("cliente", cliente);
+  cuerpo.append("horario", horario);
+
+  try {
+    const resp = await fetch("actualizar_pedido.php", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: cuerpo.toString()
+    });
+    const resJson = await resp.json();
+    if (!resp.ok || !resJson.ok) {
+      mostrarAviso(resJson.error || "No se pudo actualizar el pedido.");
+      return;
+    }
+    mostrarAviso("Pedido #" + id + " actualizado.");
+    cargarPedidos();
+  } catch (e) {
+    mostrarAviso("Error al actualizar el pedido.");
+  }
+}
+
+async function borrarPedido(id) {
+  const cuerpo = new URLSearchParams();
+  cuerpo.append("id", id);
+
+  try {
+    const resp = await fetch("eliminar_pedido.php", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: cuerpo.toString()
+    });
+    const resJson = await resp.json();
+    if (!resp.ok || !resJson.ok) {
+      mostrarAviso(resJson.error || "No se pudo eliminar el pedido.");
+      return;
+    }
+    mostrarAviso("Pedido #" + id + " eliminado.");
+    cargarPedidos();
+  } catch (e) {
+    mostrarAviso("Error al eliminar el pedido.");
+  }
+}
+
+cargarPedidos();
+</script>
+</body>
+</html>

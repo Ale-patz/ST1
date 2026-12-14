@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tipo de entrega | Tortillería</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <header class="barra">
+    <a class="logo" href="index.html">Tortillería</a>
+    <span class="chip">Tipo de entrega</span>
+  </header>
+  <main>
+    <h1>Tipo de entrega</h1>
+
+    <form id="form-entrega" action="resumen.html" method="get">
+      <div class="opciones">
+        <label class="opcion">
+          <input type="radio" name="tipo" value="domicilio">
+          <strong>A domicilio</strong>
+          <span>Te lo llevamos a tu casa</span>
+        </label>
+        <label class="opcion">
+          <input type="radio" name="tipo" value="sucursal">
+          <strong>Pasar a sucursal</strong>
+          <span>Tú pasas por tu pedido</span>
+        </label>
+      </div>
+
+      <div id="caja-domicilio" class="caja" hidden>
+        <label class="campo">Dirección
+          <input type="text" id="direccion" placeholder="Calle, número y colonia">
+        </label>
+        <label class="campo">Teléfono
+          <input type="tel" id="telefono" placeholder="10 dígitos">
+        </label>
+      </div>
+
+      <div id="caja-sucursal" class="caja" hidden>
+        <label class="campo">Sucursal
+          <select id="sucursal">
+            <option value="">Selecciona una sucursal</option>
+            <option value="Sucursal Centro">Sucursal Centro</option>
+            <option value="Sucursal Norte">Sucursal Norte</option>
+            <option value="Sucursal Sur">Sucursal Sur</option>
+          </select>
+        </label>
+        <label class="campo">Hora de recogida
+          <input type="time" id="hora">
+        </label>
+      </div>
+
+      <p id="aviso-entrega" class="aviso"></p>
+
+      <div class="acciones">
+        <a class="btn" href="index.html">Regresar</a>
+        <button class="btn" type="submit">Continuar</button>
+      </div>
+    </form>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

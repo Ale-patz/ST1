@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hacer pedido | Tortillería</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <header class="barra">
+    <a class="logo" href="index.html">Tortillería</a>
+    <span class="chip">Mi pedido</span>
+  </header>
+  <main>
+    <h1>Hacer pedido</h1>
+    <p>Elige tus productos y la cantidad que necesitas.</p>
+
+    <form action="entrega.html" method="get">
+      <section class="rejilla">
+        <article class="tarjeta">
+          <div class="foto">
+            <img src="torti/maiz.png" alt="Tortilla de maíz">
+          </div>
+          <h3>Tortilla de maíz</h3>
+          <p>$22.00 por kg</p>
+          <div class="cantidad">
+            <label for="cantidad-1">Cantidad:</label>
+            <input type="number" id="cantidad-1" min="0" max="999" value="0">
+          </div>
+        </article>
+
+        <article class="tarjeta">
+          <div class="foto">
+            <img src="torti/arina.png" alt="Tortilla de harina">
+          </div>
+          <h3>Tortilla de harina</h3>
+          <p>$38.00 por kg</p>
+          <div class="cantidad">
+            <label for="cantidad-2">Cantidad:</label>
+            <input type="number" id="cantidad-2" min="0" max="999" value="0">
+          </div>
+        </article>
+
+        <article class="tarjeta">
+          <div class="foto">
+            <img src="torti/tostadas.png" alt="Tostadas">
+          </div>
+          <h3>Tostadas</h3>
+          <p>$25.00 por paquete</p>
+          <div class="cantidad">
+            <label for="cantidad-3">Cantidad:</label>
+            <input type="number" id="cantidad-3" min="0" max="999" value="0">
+          </div>
+        </article>
+
+        <article class="tarjeta">
+          <div class="foto">
+            <img src="torti/image.png" alt="Masa">
+          </div>
+          <h3>Masa</h3>
+          <p>$18.00 por kg</p>
+          <div class="cantidad">
+            <label for="cantidad-4">Cantidad:</label>
+            <input type="number" id="cantidad-4" min="0" max="999" value="0">
+          </div>
+        </article>
+      </section>
+
+      <div class="acciones">
+        <button class="btn" type="submit">Continuar</button>
+      </div>
+    </form>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

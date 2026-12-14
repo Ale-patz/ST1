@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resumen del pedido | Tortillería</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <header class="barra">
+    <a class="logo" href="index.html">Tortillería</a>
+    <span class="chip">Resumen</span>
+  </header>
+  <main>
+    <h1>Resumen de tu pedido</h1>
+
+    <form id="form-confirmar" action="recibir_pedido.php" method="post">
+      <label class="campo" for="cliente-pedido">Nombre del cliente
+        <input type="text" id="cliente-pedido" name="cliente" maxlength="60" required>
+      </label>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Producto</th>
+            <th>Cantidad</th>
+            <th>Subtotal</th>
+          </tr>
+        </thead>
+        <tbody id="tabla-resumen"></tbody>
+      </table>
+
+      <p>Subtotal: <strong id="resumen-subtotal">$0.00</strong></p>
+      <p>Descuento (10% desde $300): <strong id="resumen-descuento">$0.00</strong></p>
+      <p class="total">Total a pagar: <span id="resumen-total">$0.00</span></p>
+      <p><strong>Entrega:</strong> <span id="resumen-entrega"></span></p>
+
+      <!-- Campos ocultos que lee recibir_pedido.php -->
+      <input type="hidden" id="input-entrega" name="horario">
+      <input type="hidden" id="pedido-tortilla_maiz" name="cantidades[tortilla_maiz]" value="0">
+      <input type="hidden" id="pedido-tortilla_harina" name="cantidades[tortilla_harina]" value="0">
+      <input type="hidden" id="pedido-tostadas" name="cantidades[tostadas]" value="0">
+      <input type="hidden" id="pedido-masa" name="cantidades[masa]" value="0">
+
+      <p id="mensaje-pedido" class="aviso"></p>
+
+      <div class="acciones">
+        <a class="btn" href="entrega.html">Regresar</a>
+        <button class="btn" type="submit">Confirmar pedido</button>
+      </div>
+    </form>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
