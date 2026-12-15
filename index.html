@@ -7,78 +7,87 @@
   <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
-  <header class="barra">
+  <header class="barra" style="max-width: 900px; width: 90%; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; padding: 15px 25px;">
     <a class="logo" href="index.html">Tortillería</a>
+    <nav style="display: flex; align-items: center; gap: 15px;">
       <span class="chip">Mi pedido</span>
-
-  </header>
-    <nav>
-      <a class="btn" href="pedidos.html">Ver pedidos</a>
-      <a class="btn" href="index.html">Inicio</a>
-      <a class="btn" href="entrega.html">Entrega</a>
-      <a class="btn" href="confirmacion.html">Confirma </a>
-      <a class="btn" href="resumen.html">Resumen</a>
+      <a class="btn" href="pedidos.html" style="margin-top: 0;">Ver pedidos</a>
     </nav>
+  </header>
+
   <main>
-    <h1>Hacer pedido</h1>
-    <p>Elige tus productos y la cantidad que necesitas.</p>
+    <section class="ficha" style="max-width: 800px; margin-bottom: 30px;">
+      <h1>Bienvenido a nuestra Tortillería</h1>
+      <p>Tortillas recién hechas, masa fresca y tostadas crujientes elaboradas todos los días con maíz seleccionado.</p>
+      <p><strong>Promoción:</strong> Obtén un <strong>10% de descuento</strong> automático en pedidos mayores a $300.00 MXN.</p>
+      <a class="btn" href="#catalogo">Comenzar mi pedido</a>
+    </section>
 
-    <form action="entrega.html" method="get">
-      <section class="rejilla">
-        <article class="tarjeta">
-          <div class="foto">
-            <img src="torti/maiz.png" alt="Tortilla de maíz">
-          </div>
-          <h3>Tortilla de maíz</h3>
-          <p>$22.00 por kg</p>
-          <div class="cantidad">
-            <label for="cantidad-1">Cantidad:</label>
-            <input type="number" id="cantidad-1" min="0" max="999" value="0">
-          </div>
-        </article>
+    <section id="catalogo">
+      <h2>Hacer pedido</h2>
+      <p>Elige tus productos y la cantidad que necesitas.</p>
 
-        <article class="tarjeta">
-          <div class="foto">
-            <img src="torti/arina.png" alt="Tortilla de harina">
-          </div>
-          <h3>Tortilla de harina</h3>
-          <p>$38.00 por kg</p>
-          <div class="cantidad">
-            <label for="cantidad-2">Cantidad:</label>
-            <input type="number" id="cantidad-2" min="0" max="999" value="0">
-          </div>
-        </article>
+      <form action="entrega.html" method="get">
+        <div class="rejilla">
+          <article class="tarjeta">
+            <div class="foto">
+              <img src="torti/maiz.png" alt="Tortilla de maíz">
+            </div>
+            <h3>Tortilla de maíz</h3>
+            <p>$22.00 por kg</p>
+            <div class="cantidad">
+              <label for="cantidad-1">Cantidad:</label>
+              <input type="number" id="cantidad-1" min="0" max="999" value="0">
+            </div>
+          </article>
 
-        <article class="tarjeta">
-          <div class="foto">
-            <img src="torti/tostadas.png" alt="Tostadas">
-          </div>
-          <h3>Tostadas</h3>
-          <p>$25.00 por paquete</p>
-          <div class="cantidad">
-            <label for="cantidad-3">Cantidad:</label>
-            <input type="number" id="cantidad-3" min="0" max="999" value="0">
-          </div>
-        </article>
+          <article class="tarjeta">
+            <div class="foto">
+              <img src="torti/arina.png" alt="Tortilla de harina">
+            </div>
+            <h3>Tortilla de harina</h3>
+            <p>$38.00 por kg</p>
+            <div class="cantidad">
+              <label for="cantidad-2">Cantidad:</label>
+              <input type="number" id="cantidad-2" min="0" max="999" value="0">
+            </div>
+          </article>
 
-        <article class="tarjeta">
-          <div class="foto">
-            <img src="torti/image.png" alt="Masa">
-          </div>
-          <h3>Masa</h3>
-          <p>$18.00 por kg</p>
-          <div class="cantidad">
-            <label for="cantidad-4">Cantidad:</label>
-            <input type="number" id="cantidad-4" min="0" max="999" value="0">
-          </div>
-        </article>
-      </section>
+          <article class="tarjeta">
+            <div class="foto">
+              <img src="torti/tostadas.png" alt="Tostadas">
+            </div>
+            <h3>Tostadas</h3>
+            <p>$25.00 por paquete</p>
+            <div class="cantidad">
+              <label for="cantidad-3">Cantidad:</label>
+              <input type="number" id="cantidad-3" min="0" max="999" value="0">
+            </div>
+          </article>
 
-      <div class="acciones">
-        <button class="btn" type="submit">Continuar</button>
-      </div>
-    </form>
+          <article class="tarjeta">
+            <div class="foto">
+              <img src="torti/image.png" alt="Masa">
+            </div>
+            <h3>Masa</h3>
+            <p>$18.00 por kg</p>
+            <div class="cantidad">
+              <label for="cantidad-4">Cantidad:</label>
+              <input type="number" id="cantidad-4" min="0" max="999" value="0">
+            </div>
+          </article>
+        </div>
+
+        <div class="acciones">
+          <button class="btn" type="submit">Continuar</button>
+        </div>
+      </form>
+    </section>
   </main>
+
+  <footer style="background-color: var(--gris-caja); border-top: 1px solid var(--gris-borde); padding: 15px; margin-top: 30px; font-size: 14px;">
+    <p>Tortillería | Horario de atención: Lunes a Domingo de 7:00 a.m. a 8:00 p.m.</p>
+  </footer>
 
   <script src="script.js"></script>
 </body>
